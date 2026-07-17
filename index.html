@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1: My New School - Global Success 6</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #123E72;
+            --secondary: #E91E63;
+            --accent: #FFC107;
+            --bg: #FFF8E8;
+            --card: #FFFFFF;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --success: #4CAF50;
+            --error: #F44336;
+            --radius: 20px;
+            --shadow-sm: 0 4px 12px rgba(18, 62, 114, 0.05);
+            --shadow-md: 0 8px 24px rgba(18, 62, 114, 0.08);
+            --shadow-lg: 0 16px 40px rgba(18, 62, 114, 0.12);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Baloo 2', cursive;
+            color: var(--primary);
+        }
+
+        header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-icon {
+            background: var(--bg);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-icon:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .breadcrumb {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.4rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            font-weight: 800;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .stat-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--card);
+            padding: 8px 16px;
+            border-radius: 25px;
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        
+        .stat-badge:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .stat-badge i.fa-fire { color: #FF5722; }
+        .stat-badge i.fa-coins { color: var(--accent); }
+
+        main {
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: calc(100vh - 80px);
+        }
+
+        #home-view { animation: fadeIn 0.5s ease; }
+        
+        .dashboard-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .dashboard-header h1 { font-size: 3rem; margin-bottom: 10px; }
+        .dashboard-header p { font-size: 1.2rem; color: var(--text-muted); }
+
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .lesson-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 30px 25px;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .lesson-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: inline-flex;
+            background: var(--bg);
+            width: 90px;
+            height: 90px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30%;
+            box-shadow: inset 0 4px 8px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        
+        .lesson-card:hover .lesson-icon { transform: scale(1.1) rotate(-5deg); }
+
+        .lesson-title { font-size: 1.6rem; margin-bottom: 10px; }
+        .lesson-desc { color: var(--text-muted); font-size: 1rem; margin-bottom: 20px; flex-grow: 1; }
+        
+        .lesson-meta {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--primary);
+            padding-top: 15px;
+            border-top: 2px dashed var(--bg);
+        }
+
+        #lesson-view { display: none; animation: slideUp 0.5s ease; }
+
+        .tabs-container {
+            background: var(--card);
+            border-radius: 30px;
+            padding: 10px;
+            display: flex;
+            gap: 10px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 30px;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        .tabs-container::-webkit-scrollbar { display: none; }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            background: transparent;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover { background: var(--bg); color: var(--primary); }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 8px 20px rgba(18,62,114,0.3);
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active { display: block; }
+
+        .section-title { font-size: 2rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        
+        .reading-box {
+            background: var(--bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px solid #F0E6D2;
+            font-size: 1.1rem;
+        }
+        
+        .reading-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-family: 'Nunito', sans-serif;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(18,62,114,0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(18,62,114,0.3); }
+        .btn-secondary { background: var(--secondary); box-shadow: 0 4px 15px rgba(233,30,99,0.2); }
+        
+        .dialogue-line { margin-bottom: 12px; line-height: 1.8; transition: all 0.2s; padding: 5px 10px; border-radius: 10px; cursor: pointer; }
+        .dialogue-line:hover { background: rgba(0,0,0,0.03); }
+        .dialogue-line.highlight { background: #FFF9C4; border-left: 4px solid var(--accent); }
+        .character-name { font-weight: 800; margin-right: 8px; }
+        .char-phong { color: var(--primary); }
+        .char-vy { color: var(--secondary); }
+        .char-duy { color: #4CAF50; }
+        .word-highlight { background-color: var(--accent); color: #000; border-radius: 3px; padding: 0 2px; }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .vocab-card {
+            background: white;
+            border: 2px solid var(--bg);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+        }
+        .vocab-card:hover { border-color: var(--primary); box-shadow: var(--shadow-sm); transform: translateY(-5px); }
+        .vocab-word { font-size: 1.5rem; font-weight: 800; color: var(--secondary); font-family: 'Baloo 2', cursive; }
+        .vocab-type { font-size: 0.9rem; color: #888; font-style: italic; margin-bottom: 10px; }
+        .vocab-meaning { font-weight: 700; margin-bottom: 15px; font-size: 1.1rem; }
+        .btn-audio {
+            background: var(--accent); border: none; width: 40px; height: 40px;
+            border-radius: 50%; cursor: pointer; color: white;
+            box-shadow: 0 4px 10px rgba(255, 193, 7, 0.4); transition: var(--transition);
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem;
+        }
+        .btn-audio:hover { transform: scale(1.15) rotate(10deg); }
+
+        .quiz-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 16px;
+            background: var(--bg);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), #FF8A80);
+            width: 0%;
+            border-radius: 20px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .question-card {
+            background: var(--bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: inset 0 0 0 2px white, var(--shadow-sm);
+        }
+
+        .question-text {
+            font-size: 1.6rem;
+            font-family: 'Baloo 2', cursive;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .option-btn {
+            background: var(--card);
+            border: 3px solid transparent;
+            padding: 20px;
+            border-radius: 15px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .option-btn.correct { background: #E8F5E9; border-color: var(--success); color: var(--success); }
+        .option-btn.wrong { background: #FFEBEE; border-color: var(--error); color: var(--error); animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+        
+        .explanation-box {
+            display: none;
+            background: #E3F2FD;
+            border-left: 5px solid var(--primary);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: left;
+            font-weight: 600;
+            animation: fadeIn 0.3s;
+        }
+
+        .quiz-footer { display: flex; justify-content: flex-end; margin-top: 20px; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
+
+        .result-screen { text-align: center; padding: 40px 20px; }
+        .result-score { font-size: 5rem; font-family: 'Baloo 2'; color: var(--accent); text-shadow: 2px 4px 10px rgba(255,193,7,0.3); margin: 20px 0; }
+        .result-stats { display: flex; justify-content: center; gap: 30px; margin-bottom: 30px; font-size: 1.2rem; font-weight: 700; }
+
+        @media (max-width: 768px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .header-stats { display: none; }
+            .dashboard-header h1 { font-size: 2.2rem; }
+            .tab-content { padding: 20px; }
+            .tabs-container { padding: 5px; }
+            .tab-btn { padding: 10px 15px; font-size: 0.9rem; }
+            .breadcrumb { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <header>
+        <div class="header-left">
+            <button class="btn-icon" id="btn-back" onclick="goHome()" style="display: none;" title="Quay lại"><i class="fas fa-arrow-left"></i></button>
+            <button class="btn-icon" onclick="goHome()" title="Trang chủ"><i class="fas fa-home"></i></button>
+            <div class="breadcrumb" id="breadcrumb">
+                <span>📚 Unit 1: My New School</span>
+            </div>
+        </div>
+        <div class="header-stats">
+            <div class="stat-badge" title="Chuỗi ngày học"><i class="fas fa-fire"></i> <span id="streak-count">12 Ngày</span></div>
+            <div class="stat-badge" title="Tổng Xu"><i class="fas fa-coins"></i> <span id="coin-count">2450</span></div>
+            <div class="stat-badge" title="Cấp độ"><i class="fas fa-star" style="color:var(--accent)"></i> <span id="xp-count">Lvl 5</span></div>
+        </div>
+    </header>
+
+    <main>
+        <div id="home-view">
+            <div class="dashboard-header">
+                <h1>Chào mừng trở lại, Siêu sao! 🌟</h1>
+                <p>Tiếp tục chinh phục Unit 1: My New School nhé.</p>
+            </div>
+            <div class="lesson-grid" id="lesson-grid">
+                <!-- Lessons injected via JS -->
+            </div>
+        </div>
+
+        <div id="lesson-view">
+            <div class="tabs-container" id="tabs-container">
+                <button class="tab-btn active" onclick="switchTab('theory')"><i class="fas fa-book-open"></i> Theory</button>
+                <button class="tab-btn" onclick="switchTab('recognition')"><i class="fas fa-eye"></i> Recognition</button>
+                <button class="tab-btn" onclick="switchTab('understanding')"><i class="fas fa-brain"></i> Understanding</button>
+                <button class="tab-btn" onclick="switchTab('application')"><i class="fas fa-rocket"></i> Application</button>
+            </div>
+
+            <!-- Theory Tab -->
+            <div id="tab-theory" class="tab-content active">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Quiz Tabs Containers -->
+            <div id="tab-recognition" class="tab-content"><div class="quiz-wrapper" id="quiz-recognition"></div></div>
+            <div id="tab-understanding" class="tab-content"><div class="quiz-wrapper" id="quiz-understanding"></div></div>
+            <div id="tab-application" class="tab-content"><div class="quiz-wrapper" id="quiz-application"></div></div>
+        </div>
+    </main>
+
+    <script>
+        // --- 1. DATA ARCHITECTURE ---
+        // Toàn bộ dữ liệu bài học. Mảng câu hỏi được thiết kế với số lượng lớn để trộn ngẫu nhiên.
+        const lessons = {
+            gettingStarted: {
+                id: "gettingStarted",
+                title: "Getting Started",
+                desc: "A special day. Lắng nghe và đọc hội thoại.",
+                icon: "🎒",
+                page: "Page 6",
+                theory: {
+                    reading: [
+                        { char: "Phong", text: "Hi, Vy." },
+                        { char: "Vy", text: "Hi, Phong. Are you ready?" },
+                        { char: "Phong", text: "Just a minute. Oh, this is Duy, my new friend." },
+                        { char: "Vy", text: "Hi, Duy. Nice to meet you." },
+                        { char: "Duy", text: "Nice to meet you, too. I love your uniform, Vy." },
+                        { char: "Vy", text: "Thanks. It's my new school uniform." },
+                        { char: "Phong", text: "Let's go. We don't want to be late for school." }
+                    ],
+                    vocab: [
+                        { word: "Uniform", type: "(n)", meaning: "Đồng phục", example: "I wear my school uniform every day." },
+                        { word: "Calculator", type: "(n)", meaning: "Máy tính bỏ túi", example: "I use a calculator in math class." },
+                        { word: "Rubber", type: "(n)", meaning: "Cục tẩy", example: "Can I borrow your rubber?" },
+                        { word: "Compass", type: "(n)", meaning: "Com-pa", example: "Draw a circle with a compass." },
+                        { word: "Smart", type: "(adj)", meaning: "Gọn gàng / Thông minh", example: "You look smart in your uniform." }
+                    ]
+                },
+                recognition: [
+                    { q: "What is the English word for 'Đồng phục'?", options: ["Uniform", "Compass", "Rubber", "Pencil"], correct: 0, explain: "'Uniform' có nghĩa là đồng phục." },
+                    { q: "Who is Phong's new friend in the conversation?", options: ["Vy", "Duy", "Hung", "Nam"], correct: 1, explain: "Phong giới thiệu: 'Oh, this is Duy, my new friend.'" },
+                    { q: "What does Duy love about Vy?", options: ["Her bag", "Her uniform", "Her bicycle", "Her books"], correct: 1, explain: "Duy nói: 'I love your uniform, Vy.'" },
+                    { q: "What does 'calculator' mean?", options: ["Máy tính để bàn", "Máy tính bảng", "Máy tính bỏ túi", "Máy chiếu"], correct: 2, explain: "'Calculator' là máy tính bỏ túi." },
+                    { q: "Which word means 'gọn gàng, thông minh'?", options: ["Heavy", "Smart", "Lazy", "New"], correct: 1, explain: "'Smart' có nghĩa là thông minh, hoặc gọn gàng (khi nói về trang phục)." }
+                ],
+                understanding: [
+                    { q: "Why does Phong say 'Let's go'?", options: ["Because they are hungry.", "Because they don't want to be late for school.", "Because it is raining.", "Because they want to play."], correct: 1, explain: "Phong nói: 'We don't want to be late for school.'" },
+                    { q: "Fill in the blank: Draw a circle with a _____.", options: ["rubber", "calculator", "compass", "uniform"], correct: 2, explain: "Dùng com-pa (compass) để vẽ hình tròn." },
+                    { q: "How does Duy reply when Vy says 'Hi, Duy. Nice to meet you.'?", options: ["Hello.", "Nice to meet you, too.", "Thank you.", "Goodbye."], correct: 1, explain: "Đáp lại lời chào 'Nice to meet you' thường là 'Nice to meet you, too'." },
+                    { q: "Find the odd one out:", options: ["Rubber", "Compass", "Calculator", "Uniform"], correct: 3, explain: "Uniform là trang phục, còn lại là đồ dùng học tập." },
+                    { q: "Fill in the blank: Can I borrow your _____ to erase this mistake?", options: ["bag", "rubber", "compass", "book"], correct: 1, explain: "Dùng cục tẩy (rubber) để xóa lỗi sai." }
+                ],
+                application: [
+                    { q: "Reorder the words: wear / school / I / everyday. / uniform", options: ["I school uniform wear everyday.", "I wear everyday school uniform.", "I wear my school uniform everyday.", "Everyday I school wear uniform."], correct: 2, explain: "Cấu trúc đúng: I (chủ ngữ) + wear (động từ) + my school uniform (tân ngữ) + everyday (trạng từ)." },
+                    { q: "Translate into English: 'Rất vui được gặp bạn.'", options: ["How are you?", "Nice to meet you.", "See you again.", "Good morning."], correct: 1, explain: "'Nice to meet you' dùng khi lần đầu gặp mặt." },
+                    { q: "Which item is NOT normally used in a Math class?", options: ["Calculator", "Compass", "Ruler", "Dictionary"], correct: 3, explain: "Từ điển (Dictionary) thường dùng cho môn Ngôn ngữ, không dùng cho môn Toán." },
+                    { q: "Make a sentence: They / ready / for / school.", options: ["They ready for school.", "They are ready for school.", "They is ready for school.", "They am ready for school."], correct: 1, explain: "Chủ ngữ 'They' đi với to be 'are'." },
+                    { q: "What should you say to introduce your friend Nam to your mom?", options: ["Mom, I am Nam.", "Mom, how is Nam?", "Mom, this is my friend, Nam.", "Mom, where is Nam?"], correct: 2, explain: "Mẫu câu giới thiệu người khác: 'This is + [tên/người].'" }
+                ]
+            },
+            closerLook1: {
+                id: "closerLook1",
+                title: "A Closer Look 1",
+                desc: "Vocabulary & Pronunciation: /ɑ:/ and /ʌ/",
+                icon: "🗣️",
+                page: "Page 8",
+                theory: {
+                    vocab: [
+                        { word: "Do judo", type: "(v)", meaning: "Tập võ judo", example: "I do judo every weekend." },
+                        { word: "Play football", type: "(v)", meaning: "Chơi bóng đá", example: "They play football after school." },
+                        { word: "Have lunch", type: "(v)", meaning: "Ăn trưa", example: "We have lunch at the school canteen." },
+                        { word: "Study Maths", type: "(v)", meaning: "Học toán", example: "She studies Maths in the morning." },
+                        { word: "Subject", type: "(n)", meaning: "Môn học", example: "My favourite subject is English." }
+                    ],
+                    reading: [
+                        { char: "Pronunciation /ɑ:/", text: "Âm /ɑ:/ dài, mở rộng miệng: smart, art, class, father." },
+                        { char: "Pronunciation /ʌ/", text: "Âm /ʌ/ ngắn, dứt khoát: subject, study, compass, Sunday." },
+                        { char: "Tip", text: "Ghép động từ (play, do, have, study) với danh từ phù hợp. Ví dụ: play sports, do homework, have a lesson, study vocabulary." }
+                    ]
+                },
+                recognition: [
+                    { q: "Which verb goes with 'homework'?", options: ["play", "do", "have", "study"], correct: 1, explain: "Ta dùng cụm từ 'do homework' (làm bài tập về nhà)." },
+                    { q: "Which verb goes with 'football'?", options: ["play", "do", "have", "study"], correct: 0, explain: "Với các môn thể thao với bóng, ta dùng 'play'. VD: play football." },
+                    { q: "Which word has the sound /ɑ:/ (a dài)?", options: ["subject", "study", "smart", "Sunday"], correct: 2, explain: "'smart' phát âm là /smɑːt/ chứa âm /ɑ:/." },
+                    { q: "Which word has the sound /ʌ/ (á ngắn)?", options: ["class", "father", "art", "compass"], correct: 3, explain: "'compass' phát âm là /ˈkʌmpəs/ chứa âm /ʌ/." },
+                    { q: "What does 'subject' mean?", options: ["Môn học", "Giáo viên", "Học sinh", "Trường học"], correct: 0, explain: "'Subject' nghĩa là môn học." }
+                ],
+                understanding: [
+                    { q: "Choose the odd one out (pronunciation of the underlined part):", options: ["s(u)bject", "l(u)nch", "comp(a)ss", "st(u)dy"], correct: 2, explain: "Chữ 'a' trong compass phát âm là /ə/, các từ còn lại phát âm là /ʌ/." },
+                    { q: "Fill in the blank: I _____ a new uniform today.", options: ["play", "do", "have", "study"], correct: 2, explain: "Dùng 'have' cho những thứ mình sở hữu/có: have a uniform, have lunch." },
+                    { q: "Fill in the blank: We usually _____ English on Monday.", options: ["play", "do", "have", "study"], correct: 3, explain: "Với môn học, ta dùng động từ 'study' (hoặc learn)." },
+                    { q: "Find the odd one out:", options: ["Physics", "Judo", "History", "Maths"], correct: 1, explain: "Judo là môn võ thuật, còn lại là các môn học phổ thông." },
+                    { q: "Which of the following is correct?", options: ["do football", "play judo", "study a uniform", "have breakfast"], correct: 3, explain: "Cụm đúng là 'have breakfast'. Các cụm kia sai: play football, do judo, wear a uniform." }
+                ],
+                application: [
+                    { q: "Translate into English: 'Tôi tập võ judo vào các ngày thứ Ba.'", options: ["I play judo on Tuesdays.", "I do judo on Tuesdays.", "I have judo on Tuesdays.", "I study judo on Tuesdays."], correct: 1, explain: "Tập võ dùng động từ 'do': do judo." },
+                    { q: "Complete the sentence: 'My brother _____ history in the library.'", options: ["plays", "has", "studies", "does"], correct: 2, explain: "Với môn lịch sử (history), dùng động từ 'study' (học)." },
+                    { q: "Which sentence contains BOTH sounds /ɑ:/ and /ʌ/?", options: ["My father is smart.", "I study math on Sunday.", "The smart boy studies in his class.", "She has lunch at school."], correct: 2, explain: "Câu C chứa: smart, class (/ɑ:/) và studies (/ʌ/)." },
+                    { q: "Make a question for the bold part: 'I play **football** after school.'", options: ["What do you play after school?", "Where do you play football?", "When do you play football?", "Who do you play football with?"], correct: 0, explain: "Hỏi về môn thể thao/trò chơi dùng 'What'." },
+                    { q: "Rearrange the words: has / lessons / She / science / Monday. / on", options: ["She has science lessons on Monday.", "She has on Monday science lessons.", "On Monday she has science lessons.", "Both A and C are correct."], correct: 3, explain: "Trạng từ chỉ thời gian có thể đứng đầu hoặc cuối câu." }
+                ]
+            },
+            closerLook2: {
+                id: "closerLook2",
+                title: "A Closer Look 2",
+                desc: "Grammar: Present Simple & Adverbs of frequency",
+                icon: "✍️",
+                page: "Page 9",
+                theory: {
+                    reading: [
+                        { char: "Present Simple (+)", text: "Khẳng định: I/You/We/They + V(nguyên thể). He/She/It + V(s/es). VD: I play, He plays." },
+                        { char: "Present Simple (-)", text: "Phủ định: I/You/We/They + don't + V. He/She/It + doesn't + V. VD: I don't play, He doesn't play." },
+                        { char: "Present Simple (?)", text: "Nghi vấn: Do + I/you/we/they + V? Does + he/she/it + V? VD: Do you play? Does he play?" },
+                        { char: "Adverbs of frequency", text: "Trạng từ tần suất (always, usually, often, sometimes, rarely, never) đứng TRƯỚC động từ thường và SAU động từ 'to be'. VD: I usually go to school. I am always happy." }
+                    ],
+                    vocab: [
+                        { word: "Always", type: "(adv)", meaning: "Luôn luôn (100%)", example: "I always do my homework." },
+                        { word: "Usually", type: "(adv)", meaning: "Thường xuyên (80%)", example: "She usually gets up early." },
+                        { word: "Often", type: "(adv)", meaning: "Thường thường (70%)", example: "We often play football." },
+                        { word: "Sometimes", type: "(adv)", meaning: "Thỉnh thoảng (50%)", example: "They sometimes go to the cinema." },
+                        { word: "Never", type: "(adv)", meaning: "Không bao giờ (0%)", example: "He never goes to school late." }
+                    ]
+                },
+                recognition: [
+                    { q: "Choose the correct form: 'I _____ to school every day.'", options: ["go", "goes", "going", "to go"], correct: 0, explain: "Chủ ngữ 'I' đi với động từ nguyên thể 'go'." },
+                    { q: "Choose the correct form: 'He _____ his face in the morning.'", options: ["wash", "washs", "washes", "washing"], correct: 2, explain: "Chủ ngữ 'He' số ít, tận cùng là 'sh' nên thêm 'es' thành 'washes'." },
+                    { q: "Which word is an adverb of frequency?", options: ["Quickly", "Always", "Tomorrow", "Beautifully"], correct: 1, explain: "'Always' (luôn luôn) là trạng từ chỉ tần suất." },
+                    { q: "Where does the adverb of frequency go in a sentence with an ordinary verb?", options: ["Before the main verb", "After the main verb", "At the end of the sentence", "At the beginning"], correct: 0, explain: "Trạng từ tần suất đứng trước động từ thường (Ví dụ: I ALWAYS go)." },
+                    { q: "Where does the adverb of frequency go with the verb 'to be'?", options: ["Before 'to be'", "After 'to be'", "At the end", "Anywhere"], correct: 1, explain: "Trạng từ tần suất đứng sau động từ to be (Ví dụ: She is ALWAYS happy)." }
+                ],
+                understanding: [
+                    { q: "Fill in the blank: _____ you play football after school?", options: ["Do", "Does", "Are", "Is"], correct: 0, explain: "Chủ ngữ 'you' dùng trợ động từ 'Do' trong câu hỏi." },
+                    { q: "Fill in the blank: _____ your mother work in a hospital?", options: ["Do", "Does", "Are", "Is"], correct: 1, explain: "Chủ ngữ 'your mother' (số ít) dùng trợ động từ 'Does'." },
+                    { q: "Choose the correct negative sentence:", options: ["He don't like math.", "He doesn't likes math.", "He doesn't like math.", "He isn't like math."], correct: 2, explain: "Phủ định ngôi thứ 3 số ít: doesn't + V(nguyên thể)." },
+                    { q: "Choose the correct sentence:", options: ["She is late usually for school.", "She usually is late for school.", "She is usually late for school.", "Usually she is late for school."], correct: 2, explain: "Trạng từ tần suất (usually) đứng SAU động từ to be (is)." },
+                    { q: "Find the mistake: 'My friends always goes to the park on Sundays.'", options: ["My friends", "always", "goes", "on Sundays"], correct: 2, explain: "'My friends' là số nhiều, nên động từ phải nguyên thể là 'go', không phải 'goes'." }
+                ],
+                application: [
+                    { q: "Reorder the words: usually / 6 a.m. / gets up / at / He", options: ["He gets up usually at 6 a.m.", "He usually gets up at 6 a.m.", "Usually he gets up at 6 a.m.", "He gets up at 6 a.m. usually."], correct: 1, explain: "S + Adv + V: He usually gets up..." },
+                    { q: "Rewrite the sentence into negative form: 'We study English on Tuesdays.'", options: ["We don't study English on Tuesdays.", "We doesn't study English on Tuesdays.", "We aren't study English on Tuesdays.", "We not study English on Tuesdays."], correct: 0, explain: "Chủ ngữ 'We' dùng 'don't' + V." },
+                    { q: "Make a question for the bold part: 'I play sports **every afternoon**.'", options: ["When do you play sports?", "How often do you play sports?", "What time do you play sports?", "Both A and B are correct."], correct: 3, explain: "Có thể hỏi bằng 'When' (Khi nào) hoặc 'How often' (Bao lâu 1 lần)." },
+                    { q: "Combine using an adverb of frequency: 'It rains in summer. (often)'", options: ["It rains often in summer.", "Often it rains in summer.", "It often rains in summer.", "It is often rain in summer."], correct: 2, explain: "often đứng trước động từ thường (rains)." },
+                    { q: "Translate: 'Anh ấy không bao giờ đi học muộn.'", options: ["He never goes to school late.", "He doesn't never go to school late.", "He is never late for school.", "Both A and C are correct."], correct: 3, explain: "'go to school late' hoặc 'be late for school' đều mang nghĩa đi học muộn. 'never' mang nghĩa phủ định sẵn nên không dùng 'doesn't' nữa." }
+                ]
+            },
+            communication: {
+                id: "communication",
+                title: "Communication",
+                desc: "Everyday English & Making friends",
+                icon: "🤝",
+                page: "Page 11",
+                theory: {
+                    reading: [
+                        { char: "Vy", text: "Hi, Phong. How are you?" },
+                        { char: "Phong", text: "I'm fine, thanks. Vy, this is my new friend, Duy." },
+                        { char: "Vy", text: "Hi, Duy. Nice to meet you." },
+                        { char: "Duy", text: "Nice to meet you, too." }
+                    ],
+                    vocab: [
+                        { word: "Pocket money", type: "(n)", meaning: "Tiền tiêu vặt", example: "I save my pocket money to buy books." },
+                        { word: "Share", type: "(v)", meaning: "Chia sẻ", example: "I share my snacks with my friends." },
+                        { word: "Help", type: "(v)", meaning: "Giúp đỡ", example: "She always helps me with my homework." },
+                        { word: "Classmate", type: "(n)", meaning: "Bạn cùng lớp", example: "Nam is my new classmate." },
+                        { word: "Remember", type: "(v)", meaning: "Nhớ", example: "Please remember to do your homework." }
+                    ]
+                },
+                recognition: [
+                    { q: "What does 'classmate' mean?", options: ["Giáo viên", "Bạn cùng lớp", "Trường học", "Lớp học"], correct: 1, explain: "Classmate ghép từ class (lớp) và mate (bạn), nghĩa là bạn cùng lớp." },
+                    { q: "Which word means 'Tiền tiêu vặt'?", options: ["Pocket money", "Share", "Help", "Remember"], correct: 0, explain: "'Pocket money' là tiền túi, tiền tiêu vặt." },
+                    { q: "What is the English word for 'Chia sẻ'?", options: ["Help", "Remember", "Share", "Meet"], correct: 2, explain: "'Share' có nghĩa là chia sẻ." },
+                    { q: "Who is introducing Duy to Vy?", options: ["Duy", "Phong", "No one", "The teacher"], correct: 1, explain: "Phong nói: 'Vy, this is my new friend, Duy.'" },
+                    { q: "What phrase is used to introduce a friend?", options: ["How are you?", "This is...", "Goodbye.", "Thank you."], correct: 1, explain: "Ta dùng 'This is + [người được giới thiệu]'." }
+                ],
+                understanding: [
+                    { q: "Fill in the blank: Good friends always _____ each other.", options: ["help", "forget", "hit", "ignore"], correct: 0, explain: "Bạn tốt luôn 'giúp đỡ' (help) lẫn nhau." },
+                    { q: "Fill in the blank: Please _____ to bring your compass tomorrow.", options: ["share", "remember", "classmate", "help"], correct: 1, explain: "Dùng 'remember to do something' (nhớ phải làm gì)." },
+                    { q: "Which action is a good way to make friends?", options: ["Not talking to anyone.", "Sharing your things.", "Being late for school.", "Forgetting homework."], correct: 1, explain: "Chia sẻ đồ đạc (Sharing your things) giúp dễ kết bạn." },
+                    { q: "How do you respond to 'This is my friend, Mai'?", options: ["Hi, Mai. Nice to meet you.", "Where are you going?", "I am fine.", "See you later."], correct: 0, explain: "Chào lại người bạn mới: 'Hi, Mai. Nice to meet you.'" },
+                    { q: "Odd one out:", options: ["Classmate", "Friend", "Teacher", "Pocket money"], correct: 3, explain: "Pocket money là đồ vật/tiền, các từ còn lại chỉ người." }
+                ],
+                application: [
+                    { q: "Reorder: save / to / buy / I / books. / pocket money / my", options: ["I save my pocket money to buy books.", "I buy books to save my pocket money.", "My pocket money save to buy I books.", "I save to buy books my pocket money."], correct: 0, explain: "S + V + O: I save my pocket money to buy books." },
+                    { q: "Translate: 'Đây là bạn cùng lớp mới của tôi, Lan.'", options: ["This is my new friend, Lan.", "This is my new classmate, Lan.", "She is my old classmate, Lan.", "This my new classmate, Lan."], correct: 1, explain: "'Bạn cùng lớp mới' là 'new classmate'." },
+                    { q: "Situation: You want to introduce your brother (Tom) to your teacher (Mr. Loc). What do you say?", options: ["Mr. Loc, he is Tom.", "Mr. Loc, this is my brother, Tom.", "This is Mr. Loc, Tom.", "Tom, this is my teacher."], correct: 1, explain: "Nói với thầy Lộc: 'Mr. Loc, this is my brother, Tom.'" },
+                    { q: "Complete the sentence: 'Lan is very kind. She always _____ her food with me.'", options: ["helps", "remembers", "shares", "makes"], correct: 2, explain: "Chia sẻ đồ ăn dùng động từ 'shares'." },
+                    { q: "Which sentence is CORRECT?", options: ["Nice meet you.", "Nice to meeting you.", "Nice to meet you.", "Nice meeting to you."], correct: 2, explain: "Cấu trúc chuẩn là 'Nice to meet you'." }
+                ]
+            },
+            skills1: {
+                id: "skills1",
+                title: "Skills 1",
+                desc: "Reading & Speaking about schools",
+                icon: "📖",
+                page: "Page 12",
+                theory: {
+                    reading: [
+                        { char: "Passage 1", text: "Sunrise is a boarding school in Sydney. Students study and live there. About 1,200 boys and girls go to Sunrise. It has students from all over Australia. They study subjects like math, science, and English." },
+                        { char: "Passage 2", text: "An Son is a lower secondary school in Bac Giang. It has only 3 buildings and 20 classes. The school is surrounded by mountains and green fields. There is a computer room and a library." },
+                        { char: "Passage 3", text: "Dream is an international school. Here students learn English with English speaking teachers. They have an art club and a football team." }
+                    ],
+                    vocab: [
+                        { word: "Boarding school", type: "(n)", meaning: "Trường nội trú", example: "Students live at the boarding school." },
+                        { word: "Surrounded by", type: "(v/ed)", meaning: "Được bao quanh bởi", example: "The house is surrounded by trees." },
+                        { word: "International", type: "(adj)", meaning: "Quốc tế", example: "She studies at an international school." },
+                        { word: "Lower secondary school", type: "(n)", meaning: "Trường THCS", example: "I am a student at a lower secondary school." }
+                    ]
+                },
+                recognition: [
+                    { q: "What is a 'boarding school'?", options: ["Trường mầm non", "Trường nội trú", "Trường quốc tế", "Trường đại học"], correct: 1, explain: "Boarding school là trường học sinh có thể ăn ngủ lại (nội trú)." },
+                    { q: "Where is Sunrise school?", options: ["Hanoi", "Bac Giang", "Sydney", "London"], correct: 2, explain: "Theo bài đọc: 'Sunrise is a boarding school in Sydney'." },
+                    { q: "What does 'surrounded by' mean?", options: ["Bao quanh bởi", "Được xây dựng bởi", "Nằm ở trong", "Cách xa"], correct: 0, explain: "'Surrounded by' nghĩa là được bao quanh bởi cái gì đó." },
+                    { q: "Which school is in Bac Giang?", options: ["Sunrise", "An Son", "Dream", "No school"], correct: 1, explain: "An Son is a lower secondary school in Bac Giang." },
+                    { q: "Who do students learn English with at Dream school?", options: ["Vietnamese teachers", "English speaking teachers", "Parents", "Robots"], correct: 1, explain: "Học sinh học với giáo viên nói tiếng Anh (English speaking teachers)." }
+                ],
+                understanding: [
+                    { q: "True or False: Students only study at Sunrise, they don't live there.", options: ["True", "False", "Not given", "Maybe"], correct: 1, explain: "Sai (False), vì bài đọc ghi: 'Students study and live there'." },
+                    { q: "How many classes does An Son school have?", options: ["3", "1200", "20", "None"], correct: 2, explain: "Theo bài đọc: 'It has 3 buildings and 20 classes'." },
+                    { q: "Which school has students from all over Australia?", options: ["An Son", "Dream", "Sunrise", "All of them"], correct: 2, explain: "Bài đọc về Sunrise: 'It has students from all over Australia'." },
+                    { q: "What is An Son school surrounded by?", options: ["Tall buildings", "Mountains and green fields", "Rivers and lakes", "Beaches"], correct: 1, explain: "The school is surrounded by mountains and green fields." },
+                    { q: "What clubs does Dream school have?", options: ["Music club", "Art club and a football team", "Science club", "Chess club"], correct: 1, explain: "They have an art club and a football team." }
+                ],
+                application: [
+                    { q: "Based on the text, which school is the biggest?", options: ["Sunrise (1,200 students)", "An Son (20 classes)", "Dream", "Not enough information"], correct: 0, explain: "Sunrise có tới 1,200 học sinh cùng nhiều cơ sở vật chất lớn, An Son là trường cấp 2 nhỏ gọn hơn." },
+                    { q: "Rewrite the sentence: 'Mountains and green fields surround the school.' -> 'The school...'", options: ["is surround by mountains and green fields.", "is surrounded by mountains and green fields.", "surrounds by mountains and green fields.", "is surrounded mountains and green fields."], correct: 1, explain: "Câu bị động: The school + is + surrounded by..." },
+                    { q: "Translate: 'Trường học của tôi có một câu lạc bộ mỹ thuật và một sân bóng đá.'", options: ["My school have an art club and a football pitch.", "My school has an art club and a football pitch.", "My school has a art club and a football pitch.", "My school has an art club and football pitch."], correct: 1, explain: "My school (số ít) dùng 'has'. Trước 'art' dùng mạo từ 'an'." },
+                    { q: "Choose the question for this answer: 'No, they don't. They live at home.'", options: ["Do students live at Sunrise school?", "Do students live at An Son school?", "Where do students live?", "Are students living at home?"], correct: 1, explain: "An Son không phải trường nội trú, nên câu hỏi Yes/No phù hợp là hỏi về học sinh trường An Son." },
+                    { q: "Make a sentence: Dream / international / school / where / students / learn / English.", options: ["Dream is an international school where students learn English.", "Dream an international school where students learn English.", "Dream is international school where students learn English.", "Dream is an international school where students learning English."], correct: 0, explain: "Cấu trúc đầy đủ: Dream is an international school..." }
+                ]
+            },
+            skills2: {
+                id: "skills2",
+                title: "Skills 2",
+                desc: "Listening & Writing about your school",
+                icon: "🎧",
+                page: "Page 13",
+                theory: {
+                    reading: [
+                        { char: "Interviewer", text: "Hi Susie. Could you tell us about your school?" },
+                        { char: "Susie", text: "Sure. My school is called PLC Sydney. It's a school for girls in Sydney, Australia." },
+                        { char: "Interviewer", text: "Is it a boarding school?" },
+                        { char: "Susie", text: "Yes, it is. Students study and live here. We have girls from all over Australia and overseas." },
+                        { char: "Interviewer", text: "What do you like about your school?" },
+                        { char: "Susie", text: "I like the uniform and the teachers. They are very helpful. We also have many clubs." }
+                    ],
+                    vocab: [
+                        { word: "Overseas", type: "(adv/adj)", meaning: "Nước ngoài, hải ngoại", example: "Students come from overseas." },
+                        { word: "Helpful", type: "(adj)", meaning: "Hay giúp đỡ, hữu ích", example: "The teachers are very helpful." },
+                        { word: "Punctuation", type: "(n)", meaning: "Dấu câu", example: "Check your punctuation when writing." },
+                        { word: "Capital letter", type: "(n)", meaning: "Chữ in hoa", example: "Start a sentence with a capital letter." }
+                    ]
+                },
+                recognition: [
+                    { q: "What is the name of Susie's school?", options: ["Sydney School", "PLC Sydney", "Sunrise", "An Son"], correct: 1, explain: "Trong bài nghe Susie nói: 'My school is called PLC Sydney'." },
+                    { q: "Where is PLC Sydney located?", options: ["London", "New York", "Sydney", "Hanoi"], correct: 2, explain: "Trường nằm ở Sydney, Australia." },
+                    { q: "What does 'helpful' mean?", options: ["Lười biếng", "Hay giúp đỡ", "Thông minh", "Xinh đẹp"], correct: 1, explain: "Helpful là tính từ mang nghĩa hay giúp đỡ, hữu ích." },
+                    { q: "Who can study at PLC Sydney?", options: ["Only boys", "Only girls", "Both boys and girls", "Only adults"], correct: 1, explain: "Susie nói: 'It's a school for girls'." },
+                    { q: "Which punctuation mark is used at the end of a question?", options: ["Full stop (.)", "Comma (,)", "Question mark (?)", "Exclamation mark (!)"], correct: 2, explain: "Question mark (?) là dấu hỏi chấm." }
+                ],
+                understanding: [
+                    { q: "Is PLC Sydney a boarding school?", options: ["Yes, it is.", "No, it isn't.", "Not given.", "Sometimes."], correct: 0, explain: "Susie trả lời: 'Yes, it is. Students study and live here'." },
+                    { q: "Where do the students at PLC Sydney come from?", options: ["Only from Sydney", "Only from Australia", "All over Australia and overseas", "From Vietnam"], correct: 2, explain: "Học sinh đến từ khắp nước Úc và nước ngoài (overseas)." },
+                    { q: "Find the capitalization mistake: 'i go to school by bus every day.'", options: ["go", "school", "bus", "i"], correct: 3, explain: "Chữ 'I' đứng đầu câu hoặc chỉ bản thân luôn phải viết hoa." },
+                    { q: "What does Susie like about her school?", options: ["The food", "The uniform and teachers", "The playground", "The library"], correct: 1, explain: "Susie nói: 'I like the uniform and the teachers'." },
+                    { q: "Find the punctuation mistake: 'Do you wear a uniform to school.'", options: ["Do", "wear", "uniform", "school."], correct: 3, explain: "Đây là câu hỏi nên cuối câu phải dùng dấu hỏi chấm (?) thay vì dấu chấm (.)." }
+                ],
+                application: [
+                    { q: "Choose the correct sentence (Punctuation & Capitalization):", options: ["my name is phong and i live in hanoi.", "My name is Phong and I live in Hanoi.", "My name is phong and I live in hanoi?", "my Name is Phong And i live in Hanoi."], correct: 1, explain: "Chữ cái đầu câu, tên riêng (Phong, Hanoi) và đại từ 'I' phải viết hoa." },
+                    { q: "Reorder to make a sentence: school / has / My / students. / 500", options: ["My school has 500 students.", "My has school 500 students.", "My 500 students has school.", "School my has 500 students."], correct: 0, explain: "S + V + O: My school has 500 students." },
+                    { q: "Write a question for the answer: 'My favourite subject is English.'", options: ["What is your subject?", "What subject you like?", "What is your favourite subject?", "Do you like English?"], correct: 2, explain: "Hỏi về môn học yêu thích dùng 'What is your favourite subject?'." },
+                    { q: "Combine two sentences: 'I like math. I don't like history.'", options: ["I like math and I don't like history.", "I like math but I don't like history.", "I like math so I don't like history.", "I like math because I don't like history."], correct: 1, explain: "Dùng 'but' (nhưng) để nối 2 vế câu có ý nghĩa tương phản." },
+                    { q: "Correct the sentence: 'does she like playing sports!'", options: ["Does she like playing sports.", "does she like playing sports?", "Does she like playing sports?", "Does she likes playing sports?"], correct: 2, explain: "Viết hoa chữ đầu câu (Does) và dùng dấu hỏi chấm cuối câu." }
+                ]
+            },
+            lookingBack: {
+                id: "lookingBack",
+                title: "Looking Back",
+                desc: "Review Vocabulary & Grammar",
+                icon: "🔍",
+                page: "Page 14",
+                theory: {
+                    reading: [
+                        { char: "Review 1", text: "Vocabulary: School things (bag, compass, rubber...), School subjects (Maths, Physics, History...)." },
+                        { char: "Review 2", text: "Grammar: Present Simple (I play, He plays, Do you play?)." },
+                        { char: "Review 3", text: "Grammar: Adverbs of frequency (always, usually, sometimes, rarely, never)." }
+                    ]
+                },
+                recognition: [
+                    { q: "Which one is a school subject?", options: ["Rubber", "Compass", "History", "Bicycle"], correct: 2, explain: "History (Lịch sử) là một môn học." },
+                    { q: "Which one is a school thing?", options: ["Maths", "Calculator", "Physical Education", "Monday"], correct: 1, explain: "Calculator (Máy tính bỏ túi) là đồ dùng học tập." },
+                    { q: "Choose the correct verb: We _____ to school by bus.", options: ["go", "goes", "going", "to go"], correct: 0, explain: "Chủ ngữ 'We' số nhiều nên động từ 'go' giữ nguyên." },
+                    { q: "Which is an adverb of frequency?", options: ["Quickly", "Sometimes", "Happily", "Today"], correct: 1, explain: "Sometimes (Thỉnh thoảng) là trạng từ tần suất." },
+                    { q: "The opposite of 'Always' is:", options: ["Usually", "Sometimes", "Never", "Often"], correct: 2, explain: "Always (Luôn luôn) trái nghĩa với Never (Không bao giờ)." }
+                ],
+                understanding: [
+                    { q: "Find the odd one out:", options: ["Physics", "Science", "History", "Rubber"], correct: 3, explain: "Rubber là đồ dùng, 3 từ còn lại là môn học." },
+                    { q: "Choose the correct sentence:", options: ["She never goes to school late.", "She goes never to school late.", "She goes to school never late.", "She goes to school late never."], correct: 0, explain: "Trạng từ tần suất (never) đứng trước động từ thường (goes)." },
+                    { q: "Fill in: My father _____ TV in the evening.", options: ["watch", "watches", "watching", "to watch"], correct: 1, explain: "Chủ ngữ 'My father' số ít nên thêm 'es' thành 'watches'." },
+                    { q: "Turn into negative: 'They play football.'", options: ["They no play football.", "They don't play football.", "They doesn't play football.", "They aren't play football."], correct: 1, explain: "Chủ ngữ 'They' mượn trợ động từ 'do not' (don't)." },
+                    { q: "Fill in: _____ you have English on Tuesday?", options: ["Are", "Is", "Do", "Does"], correct: 2, explain: "Chủ ngữ 'you' đi với trợ động từ 'Do' trong câu hỏi hiện tại đơn." }
+                ],
+                application: [
+                    { q: "Reorder: always / 6 o'clock / get up / at / I .", options: ["I always get up at 6 o'clock.", "Always I get up at 6 o'clock.", "I get up always at 6 o'clock.", "I get up at 6 o'clock always."], correct: 0, explain: "S + Adv + V: I always get up at 6 o'clock." },
+                    { q: "Rewrite: 'It is her habit to read books before bed.'", options: ["She read books before bed usually.", "She usually reads books before bed.", "She usually read books before bed.", "She reads usually books before bed."], correct: 1, explain: "Dùng trạng từ tần suất (usually/always) và chia động từ (reads) với chủ ngữ She." },
+                    { q: "Make a question for the bold part: 'I play sports **three times a week**.'", options: ["How many do you play sports?", "How often do you play sports?", "When do you play sports?", "What time do you play sports?"], correct: 1, explain: "Hỏi về mức độ thường xuyên dùng 'How often'." },
+                    { q: "Find and correct the mistake: 'My friend don't like listening to music.'", options: ["My -> Mine", "friend -> friends", "don't -> doesn't", "listening -> listen"], correct: 2, explain: "Chủ ngữ 'My friend' (số ít) phải dùng 'doesn't'." },
+                    { q: "Complete the sentence: 'There _____ a computer and many books in the library.'", options: ["is", "are", "have", "has"], correct: 0, explain: "Cấu trúc There is/are phụ thuộc vào danh từ ngay sau nó. 'a computer' số ít nên dùng 'There is'." }
+                ]
+            },
+            project: {
+                id: "project",
+                title: "Project",
+                desc: "My Dream School",
+                icon: "🎨",
+                page: "Page 15",
+                theory: {
+                    reading: [
+                        { char: "Project", text: "Design your dream school. What does it look like? What facilities does it have?" },
+                        { char: "Tip", text: "Use phrases like: 'In my dream school, there is...', 'My school has...', 'Students can...' " }
+                    ],
+                    vocab: [
+                        { word: "Dream school", type: "(n)", meaning: "Ngôi trường mơ ước", example: "My dream school has a big garden." },
+                        { word: "Facility", type: "(n)", meaning: "Cơ sở vật chất", example: "The school has modern facilities." },
+                        { word: "Swimming pool", type: "(n)", meaning: "Hồ bơi", example: "We swim in the swimming pool." },
+                        { word: "Greenhouse", type: "(n)", meaning: "Nhà kính", example: "We grow plants in the greenhouse." }
+                    ]
+                },
+                recognition: [
+                    { q: "What is a 'swimming pool' used for?", options: ["Reading books", "Swimming", "Playing football", "Eating lunch"], correct: 1, explain: "Swimming pool (hồ bơi) dùng để bơi (swimming)." },
+                    { q: "What does 'dream school' mean?", options: ["Ngôi trường đáng sợ", "Ngôi trường trong mơ", "Ngôi trường cũ", "Ngôi trường ở xa"], correct: 1, explain: "Dream school là ngôi trường mơ ước/trong mơ." },
+                    { q: "Where can you grow plants in a school?", options: ["Library", "Computer room", "Greenhouse", "Gym"], correct: 2, explain: "Greenhouse (nhà kính) dùng để trồng cây." },
+                    { q: "What is the English word for 'Cơ sở vật chất'?", options: ["Facility", "Factory", "Faculty", "Family"], correct: 0, explain: "Facility (số nhiều: facilities) là cơ sở vật chất." },
+                    { q: "Which room is used for reading and borrowing books?", options: ["Gym", "Library", "Art room", "Canteen"], correct: 1, explain: "Library là thư viện." }
+                ],
+                understanding: [
+                    { q: "Fill in: 'In my dream school, there _____ a big stadium.'", options: ["is", "are", "have", "has"], correct: 0, explain: "Dùng 'there is' với danh từ số ít 'a big stadium'." },
+                    { q: "Fill in: 'Students _____ play many sports in the gym.'", options: ["must", "can", "shouldn't", "are"], correct: 1, explain: "Dùng 'can' (có thể) để chỉ khả năng." },
+                    { q: "Match the facility with action: 'Canteen'", options: ["Have IT lessons", "Eat lunch", "Read books", "Do experiments"], correct: 1, explain: "Canteen (Căng-tin) là nơi học sinh ăn trưa (Eat lunch)." },
+                    { q: "Which sentence describes a dream school?", options: ["The school is very old and small.", "There are no trees.", "It has a large swimming pool and modern computers.", "Students have to study 20 hours a day."], correct: 2, explain: "Trường mơ ước thường có cơ sở vật chất hiện đại, tốt đẹp." },
+                    { q: "Complete: 'My dream school is _____ by mountains.'", options: ["surround", "surrounds", "surrounded", "surrounding"], correct: 2, explain: "Cấu trúc bị động 'is surrounded by' (được bao quanh bởi)." }
+                ],
+                application: [
+                    { q: "Reorder: school / dream / has / My / a / library. / large", options: ["My dream school has a library large.", "My school dream has a large library.", "My dream school has a large library.", "A large library has my dream school."], correct: 2, explain: "S + V + O: My dream school has a large library." },
+                    { q: "Translate: 'Trong ngôi trường mơ ước của tôi, học sinh không có bài tập về nhà.'", options: ["In my dream school, students don't have homework.", "In my dream school, students doesn't have homework.", "In my dream school, students aren't have homework.", "In my dream school, students have no homeworks."], correct: 0, explain: "Students (số nhiều) dùng 'don't have'. 'Homework' là danh từ không đếm được." },
+                    { q: "Write a sentence using: There / be / two / swimming pools / my / dream school.", options: ["There is two swimming pools in my dream school.", "There are two swimming pools in my dream school.", "There have two swimming pools in my dream school.", "There are two swimming pools on my dream school."], correct: 1, explain: "'two swimming pools' số nhiều dùng 'There are'. Trong trường dùng giới từ 'in'." },
+                    { q: "What should you say to start your project presentation?", options: ["Goodbye everyone.", "Today I will tell you about my dream school.", "I don't like my school.", "This is my pen."], correct: 1, explain: "Bắt đầu bài thuyết trình: 'Hôm nay mình sẽ kể cho các bạn về ngôi trường mơ ước của mình'." },
+                    { q: "Combine: 'The school is big. It has a beautiful garden.'", options: ["The school is big because it has a beautiful garden.", "The school is big so it has a beautiful garden.", "The school is big and it has a beautiful garden.", "The school is big but it has a beautiful garden."], correct: 2, explain: "Dùng 'and' để nối 2 vế câu bổ sung thông tin tích cực." }
+                ]
+            }
+        };
+
+        // --- STREAMING_CHUNK:JavaScript - Global State & Initialization ---
+        let state = {
+            currentLesson: null,
+            coins: 2450,
+            xp: 520,
+            quizzes: {
+                recognition: { pool: [], currentIdx: 0, score: 0, isActive: false },
+                understanding: { pool: [], currentIdx: 0, score: 0, isActive: false },
+                application: { pool: [], currentIdx: 0, score: 0, isActive: false }
+            }
+        };
+
+        const DOM = {
+            homeView: document.getElementById('home-view'),
+            lessonView: document.getElementById('lesson-view'),
+            grid: document.getElementById('lesson-grid'),
+            breadcrumb: document.getElementById('breadcrumb'),
+            btnBack: document.getElementById('btn-back'),
+            coinCount: document.getElementById('coin-count'),
+            xpCount: document.getElementById('xp-count')
+        };
+
+        function init() {
+            renderHome();
+        }
+
+        // --- STREAMING_CHUNK:JavaScript - UI Rendering Functions ---
+        function renderHome() {
+            DOM.grid.innerHTML = '';
+            Object.values(lessons).forEach(lesson => {
+                const card = document.createElement('div');
+                card.className = 'lesson-card';
+                card.onclick = () => openLesson(lesson.id);
+                card.innerHTML = `
+                    <div class="lesson-icon">${lesson.icon}</div>
+                    <h3 class="lesson-title">${lesson.title}</h3>
+                    <p class="lesson-desc">${lesson.desc}</p>
+                    <div class="lesson-meta">
+                        <span>⭐ +100 XP</span>
+                        <span>📄 ${lesson.page}</span>
+                    </div>
+                `;
+                DOM.grid.appendChild(card);
+            });
+        }
+
+        function openLesson(lessonId) {
+            const lesson = lessons[lessonId];
+            state.currentLesson = lesson;
+            
+            DOM.homeView.style.display = 'none';
+            DOM.lessonView.style.display = 'block';
+            DOM.btnBack.style.display = 'flex';
+            
+            DOM.breadcrumb.innerHTML = `
+                <span>📚 Unit 1</span> 
+                <i class="fas fa-chevron-right" style="font-size:0.9rem; margin:0 5px; color:#666"></i> 
+                <span>${lesson.title}</span>
+            `;
+
+            if (lesson.theory) renderTheory(lesson.theory);
+            else document.getElementById('tab-theory').innerHTML = '<div class="reading-box" style="text-align:center">Nội dung đang được cập nhật...</div>';
+
+            // Reset & Init Quizzes
+            initQuizType('recognition', lesson.recognition);
+            initQuizType('understanding', lesson.understanding);
+            initQuizType('application', lesson.application);
+
+            switchTab('theory');
+            window.scrollTo(0,0);
+        }
+
+        function goHome() {
+            DOM.homeView.style.display = 'block';
+            DOM.lessonView.style.display = 'none';
+            DOM.btnBack.style.display = 'none';
+            DOM.breadcrumb.innerHTML = '<span>📚 Unit 1: My New School</span>';
+            speechSynthesis.cancel(); // Dừng đọc nếu đang đọc
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.currentTarget.classList.add('active');
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+        }
+
+        // --- STREAMING_CHUNK:JavaScript - Theory & Reading Render ---
+        function renderTheory(theory) {
+            const container = document.getElementById('tab-theory');
+            let html = '';
+
+            // Render Reading
+            if (theory.reading) {
+                html += `
+                    <h2 class="section-title"><i class="fas fa-comments"></i> 1. Listen and Read</h2>
+                    <div class="reading-controls">
+                        <button class="btn-primary" onclick="readDialogue(this)"><i class="fas fa-play"></i> Play All</button>
+                    </div>
+                    <div class="reading-box" id="dialogue-box">
+                `;
+                theory.reading.forEach((line, index) => {
+                    let charClass = line.char === 'Phong' ? 'char-phong' : line.char === 'Vy' ? 'char-vy' : 'char-duy';
+                    html += `<div class="dialogue-line" id="line-${index}" onclick="readSingleLine('${line.text}')">
+                        <span class="character-name ${charClass}">${line.char}:</span> 
+                        <span class="dialogue-text">${line.text}</span>
+                    </div>`;
+                });
+                html += `</div>`;
+            }
+
+            // Render Vocab
+            if (theory.vocab) {
+                html += `
+                    <h2 class="section-title"><i class="fas fa-book"></i> 2. Vocabulary</h2>
+                    <div class="vocab-grid">
+                `;
+                theory.vocab.forEach(v => {
+                    html += `
+                        <div class="vocab-card">
+                            <div class="vocab-word">${v.word}</div>
+                            <div class="vocab-type">${v.type}</div>
+                            <div class="vocab-meaning">${v.meaning}</div>
+                            <p style="color:#666; font-size:0.9rem; margin-bottom:15px;"><i>"${v.example}"</i></p>
+                            <button class="btn-audio" onclick="speakText('${v.word}')"><i class="fas fa-volume-up"></i></button>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // --- STREAMING_CHUNK:JavaScript - Text to Speech Logic ---
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function readSingleLine(text) {
+            speakText(text);
+        }
+
+        function readDialogue(btn) {
+            if (!('speechSynthesis' in window)) return alert("Trình duyệt không hỗ trợ đọc.");
+            speechSynthesis.cancel();
+            
+            const lines = state.currentLesson.theory.reading;
+            let currentLine = 0;
+            const isPlaying = btn.innerHTML.includes('Stop');
+
+            if (isPlaying) {
+                btn.innerHTML = '<i class="fas fa-play"></i> Play All';
+                return;
+            }
+
+            btn.innerHTML = '<i class="fas fa-stop"></i> Stop Reading';
+            
+            function playNext() {
+                if (currentLine >= lines.length) {
+                    btn.innerHTML = '<i class="fas fa-play"></i> Play All';
+                    document.querySelectorAll('.dialogue-line').forEach(el => el.classList.remove('highlight'));
+                    return;
+                }
+
+                // Highlight
+                document.querySelectorAll('.dialogue-line').forEach(el => el.classList.remove('highlight'));
+                document.getElementById(`line-${currentLine}`).classList.add('highlight');
+
+                const utterance = new SpeechSynthesisUtterance(lines[currentLine].text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.85;
+                utterance.onend = () => {
+                    currentLine++;
+                    setTimeout(playNext, 300);
+                };
+                speechSynthesis.speak(utterance);
+            }
+            playNext();
+        }
+
+        // --- STREAMING_CHUNK:JavaScript - Quiz Engine ---
+        function shuffleArray(array) {
+            let curId = array.length;
+            while (0 !== curId) {
+                let randId = Math.floor(Math.random() * curId);
+                curId -= 1;
+                let tmp = array[curId];
+                array[curId] = array[randId];
+                array[randId] = tmp;
+            }
+            return array;
+        }
+
+        function initQuizType(type, questions) {
+            const container = document.getElementById(`quiz-${type}`);
+            if (!questions || questions.length === 0) {
+                container.innerHTML = '<div class="reading-box" style="text-align:center">Câu hỏi đang được cập nhật...</div>';
+                return;
+            }
+
+            // Trộn và lấy tối đa 5 câu mỗi lần làm (Mô phỏng lấy 10 từ pool 30)
+            state.quizzes[type] = {
+                pool: shuffleArray([...questions]).slice(0, 5), 
+                currentIdx: 0,
+                score: 0,
+                isActive: true
+            };
+            
+            renderQuizStep(type);
+        }
+
+        function renderQuizStep(type) {
+            const quizState = state.quizzes[type];
+            const container = document.getElementById(`quiz-${type}`);
+            
+            if (quizState.currentIdx >= quizState.pool.length) {
+                renderQuizResult(type, container, quizState);
+                return;
+            }
+
+            const q = quizState.pool[quizState.currentIdx];
+            const progress = ((quizState.currentIdx) / quizState.pool.length) * 100;
+
+            container.innerHTML = `
+                <div class="quiz-header">
+                    <span>Câu ${quizState.currentIdx + 1} / ${quizState.pool.length}</span>
+                    <span style="color:var(--accent)"><i class="fas fa-star"></i> Điểm: ${quizState.score}</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" style="width: ${progress}%"></div>
+                </div>
+                <div class="question-card">
+                    <div class="question-text">${q.q}</div>
+                    <div class="options-grid" id="options-${type}">
+                        ${q.options.map((opt, idx) => `
+                            <button class="option-btn" onclick="checkAnswer('${type}', ${idx}, this)">
+                                ${String.fromCharCode(65 + idx)}. ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="explanation-box" id="explain-${type}">
+                        <strong><i class="fas fa-lightbulb"></i> Giải thích:</strong> ${q.explain}
+                    </div>
+                </div>
+                <div class="quiz-footer">
+                    <button class="btn-primary" id="btn-next-${type}" style="display:none;" onclick="nextQuestion('${type}')">Tiếp tục <i class="fas fa-arrow-right"></i></button>
+                </div>
+            `;
+        }
+
+        // --- STREAMING_CHUNK:JavaScript - Gamification & Checking Answers ---
+        function checkAnswer(type, selectedIdx, btn) {
+            const quizState = state.quizzes[type];
+            const q = quizState.pool[quizState.currentIdx];
+            const grid = document.getElementById(`options-${type}`);
+            const isCorrect = selectedIdx === q.correct;
+
+            // Lock options
+            Array.from(grid.children).forEach(child => child.style.pointerEvents = 'none');
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                quizState.score += 10;
+                playSound('correct');
+                fireConfetti();
+                addCoinsAndXP(5, 10);
+            } else {
+                btn.classList.add('wrong');
+                grid.children[q.correct].classList.add('correct');
+                playSound('wrong');
+            }
+
+            // Show explanation & Next button
+            document.getElementById(`explain-${type}`).style.display = 'block';
+            document.getElementById(`btn-next-${type}`).style.display = 'inline-flex';
+        }
+
+        function nextQuestion(type) {
+            state.quizzes[type].currentIdx++;
+            renderQuizStep(type);
+        }
+
+        function renderQuizResult(type, container, quizState) {
+            const total = quizState.pool.length * 10;
+            const accuracy = Math.round((quizState.score / total) * 100);
+            
+            container.innerHTML = `
+                <div class="result-screen animation-slideUp">
+                    <h2>Hoàn thành xuất sắc! 🎉</h2>
+                    <div class="result-score">${quizState.score} / ${total}</div>
+                    <div class="result-stats">
+                        <span><i class="fas fa-bullseye" style="color:var(--secondary)"></i> ${accuracy}% Chính xác</span>
+                        <span><i class="fas fa-coins" style="color:var(--accent)"></i> +${quizState.score/2} Xu</span>
+                    </div>
+                    <button class="btn-primary" style="margin: 0 auto;" onclick="initQuizType('${type}', lessons['${state.currentLesson.id}']['${type}'])">
+                        <i class="fas fa-redo"></i> Luyện tập lại
+                    </button>
+                </div>
+            `;
+            if (accuracy >= 80) fireConfetti(true);
+        }
+
+        // --- STREAMING_CHUNK:JavaScript - Audio & Effects ---
+        function addCoinsAndXP(coins, xp) {
+            state.coins += coins;
+            state.xp += xp;
+            DOM.coinCount.innerText = state.coins;
+            DOM.xpCount.innerText = `Lvl ${Math.floor(state.xp/100)}`;
+            
+            // Animation
+            DOM.coinCount.parentElement.style.transform = 'scale(1.2)';
+            setTimeout(() => DOM.coinCount.parentElement.style.transform = 'scale(1)', 300);
+        }
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) {
+            if(audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.5);
+            } else {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.3);
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            }
+        }
+
+        function fireConfetti(intense = false) {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#E91E63', '#FFC107', '#123E72', '#4CAF50', '#00BCD4', '#9C27B0'];
+            const particleCount = intense ? 150 : 60;
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2 + 100,
+                    r: Math.random() * 6 + 4,
+                    dx: Math.random() * 15 - 7.5,
+                    dy: Math.random() * -15 - 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.random() * 10 - 10
+                });
+            }
+
+            let animationId;
+            function animate() {
+                animationId = requestAnimationFrame(animate);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let active = false;
+                
+                particles.forEach(p => {
+                    p.x += p.dx;
+                    p.y += p.dy;
+                    p.dy += 0.3; // gravity
+                    p.tilt += 0.1;
+                    if (p.y < canvas.height) active = true;
+
+                    ctx.beginPath();
+                    ctx.lineWidth = p.r;
+                    ctx.strokeStyle = p.color;
+                    ctx.moveTo(p.x + p.tilt + p.r, p.y);
+                    ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r);
+                    ctx.stroke();
+                });
+
+                if (!active) {
+                    cancelAnimationFrame(animationId);
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animate();
+        }
+
+        // Run on load
+        window.onload = init;
+    </script>
+</body>
+</html>
